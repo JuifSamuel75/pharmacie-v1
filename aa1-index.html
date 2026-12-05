@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmacie · JS Labo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+
+    <!-- Écran de chargement -->
+    <p id="view-loading" class="loading">Chargement…</p>
+
+    <!-- Écran de connexion / inscription -->
+    <section id="view-auth" class="auth" hidden>
+      <p class="brand">JS Labo</p>
+      <h1>Gestion de pharmacie</h1>
+      <p class="lead">Suivez vos stocks et vos dates de péremption. Chaque pharmacie a son propre espace.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" id="tab-login" class="tab is-active" role="tab">Connexion</button>
+        <button type="button" id="tab-signup" class="tab" role="tab">Créer mon espace</button>
+      </div>
+
+      <form id="form-login" class="card form" novalidate>
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" autocomplete="email" required>
+
+        <label for="login-password">Mot de passe</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+
+        <button type="submit" class="btn btn-primary" id="login-submit">Se connecter</button>
+        <p class="msg" id="login-msg" role="status"></p>
+      </form>
+
+      <form id="form-signup" class="card form" novalidate hidden>
+        <label for="signup-nom">Nom de la pharmacie</label>
+        <input id="signup-nom" type="text" autocomplete="organization" required>
+
+        <label for="signup-ville">Ville</label>
+        <input id="signup-ville" type="text" autocomplete="address-level2" required>
+
+        <label for="signup-email">Email</label>
+        <input id="signup-email" type="email" autocomplete="email" required>
+
+        <label for="signup-password">Mot de passe (6 caractères minimum)</label>
+        <input id="signup-password" type="password" autocomplete="new-password" minlength="6" required>
+
+        <button type="submit" class="btn btn-primary" id="signup-submit">Créer mon espace</button>
+        <p class="msg" id="signup-msg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Espace de la pharmacie -->
+    <section id="view-app" hidden>
+      <header class="topbar">
+        <div>
+          <p class="brand">JS Labo</p>
+          <h1 id="pharmacie-nom">Ma pharmacie</h1>
+          <p class="sub" id="pharmacie-ville"></p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-logout">Déconnexion</button>
+      </header>
+
+      <div class="stats" id="stats">
+        <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">Produits</span></div>
+        <div class="stat stat-bad"><span class="stat-num" id="stat-perimes">0</span><span class="stat-label">Périmés</span></div>
+        <div class="stat stat-warn"><span class="stat-num" id="stat-bientot">0</span><span class="stat-label">Expirent sous 30 j</span></div>
+        <div class="stat stat-low"><span class="stat-num" id="stat-bas">0</span><span class="stat-label">Stock bas</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="form-title">Ajouter un produit</h2>
+        </div>
+        <form id="form-produit" class="form" novalidate>
+          <label for="p-nom">Nom du produit</label>
+          <input id="p-nom" type="text" required>
+
+          <div class="row">
+            <div>
+              <label for="p-quantite">Quantité en stock</label>
+              <input id="p-quantite" type="number" min="0" step="1" value="0" inputmode="numeric" required>
+            </div>
+            <div>
+              <label for="p-seuil">Seuil d'alerte</label>
+              <input id="p-seuil" type="number" min="0" step="1" value="5" inputmode="numeric" required>
+            </div>
+          </div>
+
+          <label for="p-date">Date de péremption</label>
+          <input id="p-date" type="date">
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="p-submit">Ajouter</button>
+            <button type="button" class="btn btn-ghost" id="p-cancel" hidden>Annuler</button>
+          </div>
+          <p class="msg" id="p-msg" role="status"></p>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
+        <select id="filter" aria-label="Filtrer">
+          <option value="tous">Tous les produits</option>
+          <option value="surveiller">À surveiller</option>
+        </select>
+      </div>
+
+      <p class="msg" id="list-msg" role="status"></p>
+      <ul class="list" id="list"></ul>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
